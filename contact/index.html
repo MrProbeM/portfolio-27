@@ -220,18 +220,37 @@ form.addEventListener('submit', async (e) => {
   }
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending...';
+  // Dual delivery: Firestore keeps the record, FormSubmit emails pm@ so a
+  // lead is never sitting unseen. Success if either route lands.
+  let saved = false;
   try {
     await addDoc(collection(db, 'contactMessages'), {
       name, email, company, message, createdAt: serverTimestamp()
     });
+    saved = true;
+  } catch (err) { /* fall through to email route */ }
+  let emailed = false;
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/pm@yeasinahammed.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name, email, company, message,
+        _subject: 'New contact message from yeasinahammed.com',
+        _template: 'table',
+        _captcha: 'false'
+      })
+    });
+    emailed = res.ok;
+  } catch (err) { /* Firestore record still stands */ }
+  if (saved || emailed) {
     form.reset();
     showStatus('success', 'Thanks for your message. I will reply as soon as I can.');
-  } catch (err) {
+  } else {
     showStatus('error', 'Sorry, your message could not be sent. Please try again or email me directly at pm@yeasinahammed.com.');
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Send message';
   }
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Send message';
 });
 </script>
 </body>

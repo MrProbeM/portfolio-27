@@ -182,10 +182,57 @@ footer{padding:28px 0 40px; color:var(--muted-2); font-size:14px}
 footer a{color:var(--muted); text-decoration:none; font-weight:500}
 footer a:hover{color:var(--accent-strong)}
 
+
+.deliver{margin:14px 0 0;padding:14px 16px;background:var(--accent-soft-2);border:1px solid var(--line-2);border-radius:12px}
+.deliver strong{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong);margin-bottom:6px}
+.deliver ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proof{background:var(--navy);color:#EDE8DA;border-radius:var(--radius);padding:24px}
+.proof b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:34px;color:#fff;line-height:1.1}
+.proof span{font-size:14px;color:#B9C4D6;line-height:1.55;display:block;margin-top:6px}
+.proof a{color:#3EC9AF;font-weight:600;text-decoration:none}
+@media(max-width:900px){.proof-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.proof-grid{grid-template-columns:1fr}}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:18px 20px;font-weight:600;min-height:52px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--accent);font-size:20px}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:15px}
+
+/* UX pass 26 Dec: top consultancy patterns */
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.hero{padding-top:48px}
+.proof-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 8px}
+.proof-strip div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.proof-strip b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;line-height:1.1}
+.proof-strip span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+.jump a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.jump a:hover{border-color:var(--accent);color:var(--accent-strong)}
+.start-link{display:inline-flex;min-height:44px;align-items:center;font-weight:700;color:var(--accent-strong);text-decoration:none;margin-top:12px}
+.start-link:hover{text-decoration:underline}
+.sticky-cta{display:none}
+.next-steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.next-steps span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 14px;font-size:14px;color:#EDE8DA}
+@media(max-width:760px){
+ .section{padding:56px 0}.hero{padding-top:36px}.hero h1{font-size:42px}
+ .proof-strip{grid-template-columns:1fr 1fr}
+ .hero-actions .btn{flex:1;justify-content:center}
+ body{padding-bottom:86px}
+ .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:10px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow-lg)}
+ .sticky-cta a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:12px;text-decoration:none;font-weight:700}
+ .sticky-cta .primary{background:#0E213F;color:#fff}
+ .sticky-cta .secondary{border:1px solid var(--line);color:var(--ink)}
+}
+
 @media (prefers-reduced-motion: reduce){
   .project{transition:none}
 }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you work remotely?","acceptedAnswer":{"@type":"Answer","text":"Yes. Based in Dhaka, working remotely across Bangladesh and beyond. Field research in Bangladesh can be scoped in."}},{"@type":"Question","name":"Will you sign an NDA?","acceptedAnswer":{"@type":"Answer","text":"Yes. An NDA can be signed before sensitive details are shared."}},{"@type":"Question","name":"What are your rates?","acceptedAnswer":{"@type":"Answer","text":"Rates are on request. Scope and rate are agreed before any work starts."}},{"@type":"Question","name":"How fast can we start?","acceptedAnswer":{"@type":"Answer","text":"Send a message through the contact form or email pm@yeasinahammed.com. It starts with a short intro call, then a clear plan."}}]}
+</script>
 </head>
 <body>
 
@@ -216,12 +263,19 @@ footer a:hover{color:var(--accent-strong)}
       <span class="hero-eyebrow"><i></i> Dhaka, Bangladesh · Product Management Consulting</span>
       <h1>Product help, from<br />someone who has <em>shipped it.</em></h1>
       <p class="hero-role">Product Management Consultant in Bangladesh</p>
-      <p class="hero-line">I am a Product Manager in Dhaka with 7 years in product management and business analysis. I build payment, wallet and credit products for the people formal finance often misses — truck owners, garment workers and small merchants. If you need a product management consultant in Bangladesh, I can help — from a first audit to a full 0-to-1 build.</p>
+      <p class="hero-line">I help fintech, marketplace and logistics teams in Bangladesh ship products people actually use. Seven years in product and business analysis, building wallet, payment and credit products for truck owners, garment workers and small merchants.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/contact/">Book a consultation →</a>
-        <a class="btn btn-secondary" href="mailto:pm@yeasinahammed.com">✉&nbsp; pm@yeasinahammed.com</a>
+        <a class="btn btn-primary" href="/contact/">Tell me about your product →</a>
+        <a class="btn btn-secondary" href="#services">See services ↓</a>
       </div>
-      <p class="hero-note">Rates on request — contact me and we will scope it together.</p>
+      <p class="hero-note">Rates on request · NDA friendly · A short message is enough to start: what you are building, and where you are stuck.</p>
+      <div class="proof-strip" aria-label="Selected results">
+        <div><b>67%</b><span>less loan processing time</span></div>
+        <div><b>0-to-1</b><span>wallet + Bangla QR shipped</span></div>
+        <div><b>+16%</b><span>retention lift, 76% rating completion</span></div>
+        <div><b>500+</b><span>PM students mentored</span></div>
+      </div>
+      <nav class="jump" aria-label="On this page"><a href="#services">Services</a><a href="#proof">Proof</a><a href="#how-it-works">How it works</a><a href="#engagement">Engagement</a><a href="#faq">FAQ</a></nav>
     </div>
   </section>
 
@@ -238,26 +292,36 @@ footer a:hover{color:var(--accent-strong)}
           <div class="project-top"><h3>Product audit &amp; strategy</h3><span class="org">Audit</span></div>
           <p>A clear-eyed look at your product, roadmap and numbers. I find what is blocking growth, and what to fix first.</p>
           <p>I have done this across wallets, credit and marketplace products at <strong>Truck Lagbe</strong>, <strong>Apon Bazaar</strong> and <strong>Tally Khata</strong>.</p>
+          <div class="deliver"><strong>You get</strong><ul><li>Audit report: what is blocking growth, with evidence</li><li>Prioritised fix list for the next 30, 60 and 90 days</li><li>Roadmap and metrics review session</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a>
         </div>
         <div class="project">
           <div class="project-top"><h3>0-to-1 product build</h3><span class="org">Build</span></div>
           <p>From field research to a live product. I built a wallet from scratch at Truck Lagbe, plus Bangla QR payments.</p>
           <p>I can help you scope, build and launch your first version — and keep it simple enough to ship.</p>
+          <div class="deliver"><strong>You get</strong><ul><li>Field research plan and findings</li><li>Scoped MVP, PRD and rollout plan</li><li>Launch checklist and success metrics</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a>
         </div>
         <div class="project">
           <div class="project-top"><h3>Fintech &amp; payments consulting</h3><span class="org">Fintech</span></div>
           <p>Wallets, QR, settlement, fees and failed payments. I built a bank-approved credit scoring model that cut loan processing time by 67% for undocumented workers.</p>
           <p>I also led the BRTC integration at Truck Lagbe, and Bayna, the security deposit product, end to end.</p>
+          <div class="deliver"><strong>You get</strong><ul><li>Payment flow and failure-point review</li><li>Wallet, QR, fees and settlement recommendations</li><li>Credit and risk product guidance</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a>
         </div>
         <div class="project">
           <div class="project-top"><h3>Marketplace, ride sharing &amp; moving</h3><span class="org">Marketplace</span></div>
           <p>Marketplaces that serve truck owners, garment workers and small merchants. I led Bayna end to end — including legal review and the bKash B2B partnership.</p>
           <p>Truck Lagbe works like ride sharing for trucks — matching, pricing, tracking — and handles house shifting too. Pathao is a Truck Lagbe partner. So if you are building ride sharing, moving, or any marketplace where supply meets demand in the field, the playbook transfers.</p>
+          <div class="deliver"><strong>You get</strong><ul><li>Supply and demand liquidity review</li><li>Trust, pricing and repeat-use playbook</li><li>Field operations feedback loop design</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a>
         </div>
         <div class="project">
           <div class="project-top"><h3>PM mentorship &amp; interview prep</h3><span class="org">Mentorship</span></div>
           <p>For product managers, and for people who want to become one. I am Lead Instructor at Skill Jobs, mentoring 500+ students, and a speaker at Product Peers BD.</p>
           <p>Resume reviews, mock interviews and career guidance — from someone who has sat on both sides of the table.</p>
+          <div class="deliver"><strong>You get</strong><ul><li>Resume and portfolio review</li><li>Mock interview with written feedback</li><li>A personal 90-day growth plan</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a>
         </div>
         <div class="project">
           <div class="project-top"><h3>Not sure what you need?</h3><span class="org">Start here</span></div>
@@ -316,6 +380,59 @@ footer a:hover{color:var(--accent-strong)}
     </div>
   </section>
 
+
+  <!-- PROOF -->
+  <section class="section" id="proof" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Proof, not promises</p>
+        <h2 class="section-title">Work that moved real numbers.</h2>
+        <p class="section-lead">These are results from products I have shipped in Bangladesh. Read the thinking behind them in <a href="/insights/product-metrics-fintech-marketplace/">product metrics for fintech and marketplace products</a> and <a href="/insights/marketplace-product-management-bangladesh/">marketplace product management in Bangladesh</a>.</p>
+      </div>
+      <div class="proof-grid">
+        <div class="proof"><b>67%</b><span>less loan processing time from a bank-approved credit scoring model for undocumented workers. <a href="/insights/credit-scoring-undocumented-workers/">Read how →</a></span></div>
+        <div class="proof"><b>0-to-1</b><span>wallet built from scratch, plus Bangla QR payments, for truck owners. <a href="/insights/payments-product-manager-bangladesh/">Payments thinking →</a></span></div>
+        <div class="proof"><b>+16%</b><span>retention lift, with trip rating completion reaching 76%, on a logistics marketplace.</span></div>
+        <div class="proof"><b>500+</b><span>product management students mentored as Lead Instructor at Skill Jobs. <a href="/insights/how-to-write-a-prd/">How I teach PRDs →</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENT -->
+  <section class="section" id="engagement" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Engagement shapes</p>
+        <h2 class="section-title">Pick the shape that fits.</h2>
+        <p class="section-lead">Rates on request, agreed before we start. No prices are listed here because the right scope comes first.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project"><div class="project-top"><h3>Audit sprint</h3><span class="org">Short</span></div><p>A focused review of your product, funnel and roadmap. Best when growth has stalled and you need to know why.</p><div class="deliver"><strong>You get</strong><ul><li>Audit report with evidence</li><li>Prioritised 30/60/90-day fix list</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a></div>
+        <div class="project"><div class="project-top"><h3>Advisory hours</h3><span class="org">Ongoing</span></div><p>Regular sessions for founders and product teams. Bring live decisions, leave with a clear next step.</p><div class="deliver"><strong>You get</strong><ul><li>Scheduled working sessions</li><li>Written notes and decisions after each call</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a></div>
+        <div class="project"><div class="project-top"><h3>Build support</h3><span class="org">Hands-on</span></div><p>I work alongside your team to scope, build and launch. Best for 0-to-1 products and major relaunches.</p><div class="deliver"><strong>You get</strong><ul><li>PRDs, roadmap and rollout plan</li><li>Weekly progress and metrics review</li></ul></div>
+          <a class="start-link" href="/contact/">Start with this →</a></div>
+        <div class="project"><div class="project-top"><h3>Not sure yet?</h3><span class="org">Start here</span></div><p>Send a short message about the problem. I will reply with the shape I recommend, or tell you honestly if I am not the right person.</p><p><strong><a href="/contact/">Tell me about it →</a></strong></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 class="section-title">Before you ask.</h2>
+      </div>
+      <details><summary>Do you work remotely?</summary><p>Yes. I am based in Dhaka and work remotely with teams across Bangladesh and beyond. Field research in Bangladesh can be scoped in when it matters.</p></details>
+      <details><summary>Will you sign an NDA?</summary><p>Yes. If your work is sensitive, we sign an NDA before you share details. Your numbers and roadmap stay yours.</p></details>
+      <details><summary>What are your rates?</summary><p>Rates are on request. Tell me the problem first, and I will propose a scope and rate before any work starts. No surprises later.</p></details>
+      <details><summary>How fast can we start?</summary><p>Send a message through the <a href="/contact/">contact form</a> or email <a href="mailto:pm@yeasinahammed.com">pm@yeasinahammed.com</a>. We start with a short intro call, then agree a clear plan.</p></details>
+      <details><summary>Who is this not for?</summary><p>If you need a full-time hire or a design-only service, I am probably not the right fit. I help with product decisions, builds and growth in fintech, marketplace and logistics.</p></details>
+    </div>
+  </section>
+
   <!-- RELATED READING -->
   <section class="section" style="padding-top:0;">
     <div class="wrap">
@@ -334,6 +451,7 @@ footer a:hover{color:var(--accent-strong)}
         <p class="kicker" style="color:#3EC9AF;">Book a consultation</p>
         <h2 class="h-serif">Let’s talk about<br />your product.</h2>
         <p>Tell me what you are building, and where you are stuck. The fastest way to reach me is the contact form or email.</p>
+        <div class="next-steps"><span>1 · Send a short message</span><span>2 · Short intro call</span><span>3 · Clear scoped plan</span></div>
         <div class="contact-actions">
           <a class="btn btn-light" href="/contact/">💬&nbsp; Send a message</a>
           <a class="btn btn-outline" href="mailto:pm@yeasinahammed.com">✉&nbsp; pm@yeasinahammed.com</a>
@@ -349,6 +467,7 @@ footer a:hover{color:var(--accent-strong)}
   </section>
 </main>
 
+<div class="sticky-cta" aria-label="Quick contact"><a class="primary" href="/contact/">Tell me about your product</a><a class="secondary" href="mailto:pm@yeasinahammed.com">Email</a></div>
 <footer>
   <div class="wrap footer-inner">
     <span>© 2026 Yeasin Ahammed · Dhaka, Bangladesh</span>
